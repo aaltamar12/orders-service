@@ -7,6 +7,7 @@ module Orders
     REQUIRED_PARAMS = %i[item_id quantity payment_token].freeze
 
     def initialize(user:, params:)
+      raise ArgumentError, "user is required" if user.nil?
       @user   = user
       @params = params.transform_keys(&:to_sym)
     end
